@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AgriShield AI</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        🌱 AgriShield <span>AI</span>
+    </div>
+
+    <div class="nav-actions">
+
+        <select id="language">
+
+            <option value="en">
+                English
+            </option>
+
+            <option value="te">
+                తెలుగు
+            </option>
+
+            <option value="hi">
+                हिन्दी
+            </option>
+
+        </select>
+
+        <button
+            class="voice-button"
+            onclick="startVoiceAssistant()"
+        >
+            🎙️ Voice
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ● AI-POWERED FARM INTELLIGENCE
+        </div>
+
+        <h1>
+            Protect Your Farm.
+            <span>Grow Smarter.</span>
+        </h1>
+
+        <p>
+            AgriShield AI transforms crop images, field
+            conditions and farming data into practical
+            agricultural intelligence.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button
+                class="primary-button"
+                onclick="scrollToAnalyzer()"
+            >
+                📷 Analyze Crop
+            </button>
+
+            <button
+                class="outline-button"
+                onclick="scrollToDashboard()"
+            >
+                📊 Dashboard
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<main class="container">
+
+
+<!-- DASHBOARD STATS -->
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🌡️
+        </div>
+
+        <div>
+
+            <small>
+                Temperature
+            </small>
+
+            <strong>
+                29°C
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            💧
+        </div>
+
+        <div>
+
+            <small>
+                Humidity
+            </small>
+
+            <strong>
+                72%
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🌧️
+        </div>
+
+        <div>
+
+            <small>
+                Rain Probability
+            </small>
+
+            <strong>
+                40%
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🌱
+        </div>
+
+        <div>
+
+            <small>
+                Field Health
+            </small>
+
+            <strong>
+                76%
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- AI ANALYZER -->
+
+<section
+    class="glass-panel"
+    id="analyzer"
+>
+
+    <div class="section-title">
+
+        <span>
+            AI VISION ENGINE
+        </span>
+
+        <h2>
+            Crop Health Analyzer
+        </h2>
+
+        <p>
+            Upload a crop image for prototype AI analysis.
+        </p>
+
+    </div>
+
+
+    <div class="upload-box">
+
+        <div class="upload-icon">
+            📷
+        </div>
+
+        <h3>
+            Upload Crop Image
+        </h3>
+
+        <p>
+            JPG, JPEG, PNG or WEBP
+        </p>
+
+        <input
+            type="file"
+            id="cropImage"
+            accept="image/*"
+            hidden
+        >
+
+        <button
+            class="primary-button"
+            onclick="selectImage()"
+        >
+            Select Image
+        </button>
+
+        <p
+            id="fileName"
+            class="file-name"
+        ></p>
+
+        <button
+            class="analyze-button"
+            onclick="analyzeCrop()"
+        >
+            🧠 Run AI Analysis
+        </button>
+
+    </div>
+
+
+    <div
+        id="analysisResult"
+        class="hidden"
+    >
+
+        <div class="result-header">
+
+            <h2>
+                🔍 Analysis Result
+            </h2>
+
+        </div>
+
+        <div
+            id="resultCards"
+            class="result-grid"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURE SECTION -->
+
+<section class="feature-section">
+
+    <div class="section-title center">
+
+        <span>
+            NEXT-GENERATION AGRICULTURE
+        </span>
+
+        <h2>
+            Intelligence for Every Farming Decision
+        </h2>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature-card">
+
+            <div>
+                📷
+            </div>
+
+            <h3>
+                AI Disease Detection
+            </h3>
+
+            <p>
+                Analyze visual crop symptoms and generate
+                possible disease-risk insights.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div>
+                🐛
+            </div>
+
+            <h3>
+                Pest Detection
+            </h3>
+
+            <p>
+                Identify potential pest pressure and
+                recommend field monitoring.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div>
+                🧪
+            </div>
+
+            <h3>
+                Nutrient Intelligence
+            </h3>
+
+            <p>
+                Detect possible nutrient stress and
+                recommend further inspection.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div>
+                🌦️
+            </div>
+
+            <h3>
+                Climate Risk
+            </h3>
+
+            <p>
+                Combine weather information with crop
+                conditions to identify climate risks.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div>
+                🎯
+            </div>
+
+            <h3>
+                Safe Action Window
+            </h3>
+
+            <p>
+                Help farmers choose suitable periods
+                for field operations.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div>
+                💧
+            </div>
+
+            <h3>
+                Smart Irrigation
+            </h3>
+
+            <p>
+                Estimate irrigation needs using soil
+                moisture and rainfall.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div>
+                🛰️
+            </div>
+
+            <h3>
+                Field Health Map
+            </h3>
+
+            <p>
+                Compare health conditions across
+                multiple farm fields.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div>
+                🚨
+            </div>
+
+            <h3>
+                Early Warning
+            </h3>
+
+            <p>
+                Display regional disease and climate
+                risk alerts.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FIELD HEALTH -->
+
+<section class="glass-panel">
+
+    <div class="section-title">
+
+        <span>
+            FIELD INTELLIGENCE
+        </span>
+
+        <h2>
+            🛰️ Field Health Map
+        </h2>
+
+        <p>
+            Prototype field-health visualization.
+        </p>
+
+    </div>
+
+
+    <div
+        id="fieldHealth"
+        class="field-grid"
+    ></div>
+
+</section>
+
+
+<!-- IRRIGATION -->
+
+<section class="glass-panel">
+
+    <div class="section-title">
+
+        <span>
+            WATER INTELLIGENCE
+        </span>
+
+        <h2>
+            💧 Smart Irrigation
+        </h2>
+
+    </div>
+
+
+    <div class="form-grid">
+
+        <input
+            id="crop"
+            value="Rice"
+            placeholder="Crop"
+        >
+
+        <input
+            id="soilMoisture"
+            type="number"
+            value="40"
+            placeholder="Soil moisture %"
+        >
+
+        <input
+            id="rainfall"
+            type="number"
+            value="0"
+            placeholder="Rainfall mm"
+        >
+
+        <button
+            class="primary-button"
+            onclick="calculateIrrigation()"
+        >
+            Calculate
+        </button>
+
+    </div>
+
+
+    <div
+        id="irrigationResult"
+        class="tool-result"
+    ></div>
+
+</section>
+
+
+<!-- PROFIT -->
+
+<section class="glass-panel">
+
+    <div class="section-title">
+
+        <span>
+            FARM ECONOMICS
+        </span>
+
+        <h2>
+            💰 Crop Profit Predictor
+        </h2>
+
+    </div>
+
+
+    <div class="form-grid">
+
+        <input
+            id="area"
+            type="number"
+            value="1"
+            placeholder="Area in acres"
+        >
+
+        <input
+            id="yieldPerAcre"
+            type="number"
+            value="20"
+            placeholder="Yield per acre"
+        >
+
+        <input
+            id="price"
+            type="number"
+            value="2000"
+            placeholder="Price per unit"
+        >
+
+        <input
+            id="cost"
+            type="number"
+            value="20000"
+            placeholder="Cost per acre"
+        >
+
+        <button
+            class="primary-button"
+            onclick="calculateProfit()"
+        >
+            Calculate Profit
+        </button>
+
+    </div>
+
+
+    <div
+        id="profitResult"
+        class="tool-result"
+    ></div>
+
+</section>
+
+
+<!-- CROP CALENDAR -->
+
+<section class="glass-panel">
+
+    <div class="section-title">
+
+        <span>
+            FARM PLANNING
+        </span>
+
+        <h2>
+            📅 Crop Calendar
+        </h2>
+
+    </div>
+
+
+    <div
+        id="calendar"
+        class="calendar-grid"
+    ></div>
+
+</section>
+
+
+<!-- ALERTS -->
+
+<section class="glass-panel">
+
+    <div class="section-title">
+
+        <span>
+            EARLY WARNING SYSTEM
+        </span>
+
+        <h2>
+            🚨 Regional Risk Alerts
+        </h2>
+
+    </div>
+
+
+    <div
+        id="alerts"
+        class="alerts-grid"
+    ></div>
+
+</section>
+
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">
+        🌱 AgriShield <span>AI</span>
+    </div>
+
+    <p>
+        Smart agriculture decision-support platform.
+    </p>
+
+    <small>
+        Prototype system. Verify important agricultural
+        decisions with qualified agricultural professionals.
+    </small>
+
+</footer>
+
+
+<script
+    src="{{ url_for('static', filename='js/app.js') }}"
+></script>
+
+</body>
+
+</html>
